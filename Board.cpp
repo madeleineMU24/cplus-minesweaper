@@ -1,6 +1,6 @@
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
+#include <cstdlib> //för att få slumptal, för att placera ut bomber
+#include <ctime> //srand, gör så att vi får olika placeringar på bomberna. hämtar tiden från systemklockan
 
 #include "Board.h"
 
@@ -29,13 +29,13 @@ void Board::calcSurroundedBombs(){
         for (int j = 0; j < cols; ++j){
             if (board[i][j].isBomb) continue;
                 int bombCount = 0;
-                for (int di = -1; di <= 1; ++di){
+                for (int di = -1; di <= 1; ++di){ //det loopas igenom alla grannar men skippar sjävla cellen
                     for (int dj = -1; dj <= 1; ++dj){
                         if (di == 0 && dj == 0) continue;
                         int ni = i + di;
                         int nj = j + dj;
                         if (ni >= 0 && ni < rows && nj >= 0 && nj < cols){
-                          if (board[ni][nj].isBomb){
+                          if (board[ni][nj].isBomb){ //gör så att det inte kommer utanför spelplanen
                             ++ bombCount;
                         }
                     }
@@ -61,15 +61,15 @@ for (int i = 0; i < board.size(); ++i) {
 
         if (cell.isRevealed){
             if (cell.isBomb)
-                std::cout << " o ";
+                std::cout << " o "; //själva bomberna
             else if (cell.surroundedBombs == 0)
-                std::cout << " x ";
+                std::cout << " x "; //ruta du öppnat men den har ingen bomb eller omkringliggande bomber
             else
-            std::cout << " " << cell.surroundedBombs << " ";
+            std::cout << " " << cell.surroundedBombs << " "; //rutan med numret
         } else if(cell.flagged){
-            std::cout << " F ";
+            std::cout << " F "; //en flaggad ruta
         } else {
-            std::cout << "   ";
+            std::cout << "   "; //en inte öppnad ruta
         }
         std::cout << "|";
 }
@@ -81,7 +81,7 @@ std::cout << " ----|---|---|---|---|---|" << std::endl;
 void Board::revealCell(int row, int col) {
     int rows = getRows();
     int cols = getCols();
-    if (row < 0 || row >= rows || col < 0 || col >= cols ) 
+    if (row < 0 || row >= rows || col < 0 || col >= cols )
     return;
     Cell &cell = board[row][col];
     if (cell.isRevealed || cell.flagged) 

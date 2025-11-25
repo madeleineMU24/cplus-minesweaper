@@ -18,7 +18,3 @@ int main(){
 
     return 0;
 }
-
-
-//måste man kunna markera rutor med möjliga minor. 
-//Är det rätt att om man väljer en ruta utan mina att alla runtomkring ska öppna?
